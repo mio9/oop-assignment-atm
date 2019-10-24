@@ -26,7 +26,9 @@ public class Transfer extends Transaction {
         getBankDatabase().getAccount(getAccountNumber()).debit(amount);
         target.credit(amount);
 
-        getScreen().displayMessageLine("Successfully transferred $"+amount+" to "+target.getAccountNumber());
+        getScreen().displayMessage("Successfully transferred ");
+        getScreen().displayDollarAmount(amount);
+        getScreen().displayMessage(" to " + target.getAccountNumber());
 
 
     }
@@ -47,7 +49,7 @@ public class Transfer extends Transaction {
         double amount = keypad.getDoubleInput();
         if (amount > getBankDatabase().getAvailableBalance(getAccountNumber())) {
             getScreen().displayMessageLine("You cannot transfer more than your balance!");
-            getScreen().displayMessageLine("Your available balance: "+getBankDatabase().getAccount(getAccountNumber()).getAvailableBalance());
+            getScreen().displayMessageLine("Your available balance: " + getBankDatabase().getAccount(getAccountNumber()).getAvailableBalance());
             return 0;
         } else return amount;
     }
