@@ -1,0 +1,54 @@
+/**
+ * Represents a Transfer transaction
+ */
+public class Transfer extends Transaction {
+
+    private Account destAccount;
+    private Keypad keypad;
+
+    // Constructor of Transfer Transaction
+    public Transfer(int userAccountNumber, Screen atmScreen, BankDatabase atmBankDatabase, Keypad keypad) {
+        super(userAccountNumber, atmScreen, atmBankDatabase);
+        this.keypad = keypad;
+    }
+
+    @Override
+    public void execute() {
+        Account target = null;
+        double amount = 0;
+        do {
+            target = promptAccount();
+        } while (target == null);
+        do {
+            amount = promptAmount();
+        } while (amount == 0);
+
+        getBankDatabase().getAccount(getAccountNumber()).debit(amount);
+        target.credit(amount);
+
+        getScreen().displayMessageLine("Successfully transferred $"+amount+" to "+target.getAccountNumber());
+
+
+    }
+
+
+    private Account promptAccount() {
+        getScreen().displayMessage("Please enter the account you want to transfer to: ");
+        int destAccountNumber = keypad.getInput();
+        destAccount = getBankDatabase().getAccount(destAccountNumber);
+        if (destAccount == null) {
+            getScreen().displayMessageLine("Please input a valid account number");
+        }
+        return destAccount;
+    }
+
+    private double promptAmount() {
+        getScreen().displayMessage("Please enter the amount you want to transfer: ");
+        double amount = keypad.getDoubleInput();
+        if (amount > getBankDatabase().getAvailableBalance(getAccountNumber())) {
+            getScreen().displayMessageLine("You cannot transfer more than your balance!");
+            getScreen().displayMessageLine("Your available balance: "+getBankDatabase().getAccount(getAccountNumber()).getAvailableBalance());
+            return 0;
+        } else return amount;
+    }
+}
