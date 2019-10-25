@@ -7,7 +7,7 @@ public class Withdrawal extends Transaction {
     private CashDispenser cashDispenser; // reference to cash dispenser
 
     // constant corresponding to menu option to cancel
-    private final static int CANCELED = 6;
+    private final static int CANCELED = 7;
 
     // Withdrawal constructor
     public Withdrawal(int userAccountNumber, Screen atmScreen,
@@ -41,32 +41,40 @@ public class Withdrawal extends Transaction {
                 availableBalance =
                         bankDatabase.getAvailableBalance(getAccountNumber());
                 Account thisAccount = bankDatabase.getAccount(getAccountNumber());
-                // check whether the user has enough money in the account
-                if (thisAccount instanceof CurrentAccount ? amount <= availableBalance + ((CurrentAccount) thisAccount).getOverdrawnLimit() : amount <= thisAccount.getAvailableBalance()) {
-                    // check whether the cash dispenser has enough money
-                    if (cashDispenser.isSufficientCashAvailable(amount)) {
-                        // update the account involved to reflect withdrawal
-                        bankDatabase.debit(getAccountNumber(), amount);
 
-                        cashDispenser.dispenseCash(amount); // dispense cash
-                        cashDispensed = true; // cash was dispensed
+                // check if it's dispensable by the ATM (divisible by 100)
+                if (amount % 100 == 0) {
+                    // check whether the user has enough money in the account
+                    if (thisAccount instanceof CurrentAccount ? amount <= availableBalance + ((CurrentAccount) thisAccount).getOverdrawnLimit() : amount <= thisAccount.getAvailableBalance()) {
+                        // check whether the cash dispenser has enough money
+                        if (cashDispenser.isSufficientCashAvailable(amount)) {
+                            // update the account involved to reflect withdrawal
+                            bankDatabase.debit(getAccountNumber(), amount);
 
-                        // instruct user to take cash
-                        screen.displayMessageLine(
-                                "\n$"+amount+" is withdrawn. Please take your cash now.");
+                            cashDispenser.dispenseCash(amount); // dispense cash
+                            cashDispensed = true; // cash was dispensed
+
+                            // instruct user to take cash
+                            screen.displayMessageLine(
+                                    "\n$" + amount + " is withdrawn. Please take your cash now.");
+                        } // end if
+                        else // cash dispenser does not have enough cash
+                            screen.displayMessageLine(
+                                    "\nInsufficient cash available in the ATM." +
+                                            "\n\nPlease choose a smaller amount.");
                     } // end if
-                    else // cash dispenser does not have enough cash
+                    else // not enough money available in user's account
+                    {
                         screen.displayMessageLine(
-                                "\nInsufficient cash available in the ATM." +
+                                "\nInsufficient funds in your account." +
                                         "\n\nPlease choose a smaller amount.");
-                } // end if
-                else // not enough money available in user's account
-                {
-                    screen.displayMessageLine(
-                            "\nInsufficient funds in your account." +
-                                    "\n\nPlease choose a smaller amount.");
-                } // end else
-            } // end if
+                    } // end else
+                }else {
+                    screen.displayMessageLine("\nYou can only withdraw multiples of HK$100!");
+                }
+
+
+            }
             else // user chose cancel menu option
             {
                 screen.displayMessageLine("\nCanceling transaction...");
@@ -95,7 +103,8 @@ public class Withdrawal extends Transaction {
             screen.displayMessageLine("3 - $500");
             screen.displayMessageLine("4 - $1000");
             screen.displayMessageLine("5 - $2000");
-            screen.displayMessageLine("6 - Cancel transaction");
+            screen.displayMessageLine("6 - Other..");
+            screen.displayMessageLine("7 - Cancel");
             screen.displayMessage("\nChoose a withdrawal amount: ");
 
             int input = keypad.getInput(); // get user input through keypad
@@ -109,6 +118,9 @@ public class Withdrawal extends Transaction {
                 case 5:
                     userChoice = amounts[input]; // save user's choice
                     break;
+                case 6:
+                    userChoice = promptAmount();
+                    break;
                 case CANCELED: // the user chose to cancel
                     userChoice = CANCELED; // save user's choice
                     break;
@@ -120,6 +132,12 @@ public class Withdrawal extends Transaction {
 
         return userChoice; // return withdrawal amount or CANCELED
     } // end method displayMenuOfAmounts
+
+    private int promptAmount() {
+        getScreen().displayMessageLine("");
+        getScreen().displayMessage("Please enter the amount you want to withdraw: ");
+        return keypad.getInput();
+    }
 } // end class Withdrawal
 
 

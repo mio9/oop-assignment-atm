@@ -24,12 +24,11 @@ public class Transfer extends Transaction {
         } while (amount == 0);
 
         getBankDatabase().getAccount(getAccountNumber()).debit(amount);
-        target.credit(amount);
+        target.creditNow(amount);
 
         getScreen().displayMessage("Successfully transferred ");
         getScreen().displayDollarAmount(amount);
         getScreen().displayMessage(" to " + target.getAccountNumber());
-
 
     }
 
