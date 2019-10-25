@@ -46,7 +46,8 @@ public class Transfer extends Transaction {
     private double promptAmount() {
         getScreen().displayMessage("Please enter the amount you want to transfer: ");
         double amount = keypad.getDoubleInput();
-        if (amount > getBankDatabase().getAvailableBalance(getAccountNumber())) {
+        Account thisAccount=getBankDatabase().getAccount(getAccountNumber());
+        if (thisAccount instanceof CurrentAccount ? amount <= thisAccount.getAvailableBalance() + ((CurrentAccount) thisAccount).getOverdrawnLimit() : amount <= thisAccount.getAvailableBalance()) {
             getScreen().displayMessageLine("You cannot transfer more than your balance!");
             getScreen().displayMessageLine("Your available balance: HK$" + getBankDatabase().getAccount(getAccountNumber()).getAvailableBalance());
             return 0;
