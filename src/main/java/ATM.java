@@ -30,41 +30,16 @@ public class ATM {
 
     // start ATM
     public void run() {
-        // welcome and authenticate user; perform transactions
-        while (true) {
-            // loop while user is not yet authenticated
-            while (!userAuthenticated) {
-                screen.displayMessageLine("\nWelcome!");
-//                System.out.println("Welcome c");
-                authenticateUser(); // authenticate user
-            } // end while
+        // display main menu with login button
 
-            performTransactions(); // user is now authenticated
-            userAuthenticated = false; // reset before next ATM session
-            currentAccountNumber = 0; // reset before next ATM session
-            screen.displayMessageLine("\nThank you! Goodbye!");
-        } // end while
-    } // end method run
+        //todo
+        // handle login button click
+        // login
+        //main screen
+        // do transaction according to selection
+        // upon completion,
+        // logout
 
-    // attempts to authenticate user against database
-    private void authenticateUser() {
-        screen.displayMessage("\nPlease enter your account number: ");
-
-        int accountNumber = keypad.getInput(); // input account number
-        screen.displayMessage("\nEnter your PIN: "); // prompt for PIN
-        int pin = keypad.getInput(); // input PIN
-
-        // set userAuthenticated to boolean value returned by database
-        userAuthenticated =
-                bankDatabase.authenticateUser(accountNumber, pin);
-
-        // check whether authentication succeeded
-        if (userAuthenticated) {
-            currentAccountNumber = accountNumber; // save user's account #
-        } // end if
-        else
-            screen.displayMessageLine(
-                    "Invalid account number or PIN. Please try again.");
     } // end method authenticateUser
 
     // display the main menu and perform transactions
