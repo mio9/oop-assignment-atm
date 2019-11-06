@@ -14,8 +14,8 @@ public class Transfer extends Transaction {
 
     @Override
     public void execute() {
-        Account target = null;
-        double amount = 0;
+        Account target;
+        double amount;
         do {
             target = promptAccount();
         } while (target == null);
@@ -47,7 +47,7 @@ public class Transfer extends Transaction {
         getScreen().displayMessage("Please enter the amount you want to transfer: ");
         double amount = keypad.getDoubleInput();
         Account thisAccount=getBankDatabase().getAccount(getAccountNumber());
-        if (thisAccount instanceof CurrentAccount ? amount <= thisAccount.getAvailableBalance() + ((CurrentAccount) thisAccount).getOverdrawnLimit() : amount <= thisAccount.getAvailableBalance()) {
+        if (thisAccount instanceof CurrentAccount ? amount > thisAccount.getAvailableBalance() + ((CurrentAccount) thisAccount).getOverdrawnLimit() : amount > thisAccount.getAvailableBalance()) {
             getScreen().displayMessageLine("You cannot transfer more than your balance!");
             getScreen().displayMessageLine("Your available balance: HK$" + getBankDatabase().getAccount(getAccountNumber()).getAvailableBalance());
             return 0;
