@@ -39,6 +39,8 @@ public class Transfer extends Transaction {
         destAccount = getBankDatabase().getAccount(destAccountNumber);
         if (destAccount == null) {
             getScreen().displayMessageLine("Please input a valid account number");
+        } else if (destAccountNumber == getAccountNumber()){
+            getScreen().displayMessageLine("You cannot transfer to your own account");
         }
         return destAccount;
     }
