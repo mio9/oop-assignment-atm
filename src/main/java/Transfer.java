@@ -7,7 +7,7 @@ public class Transfer extends Transaction {
     private Keypad keypad;
 
     // Constructor of Transfer Transaction
-    public Transfer(int userAccountNumber, Screen atmScreen, BankDatabase atmBankDatabase, Keypad keypad) {
+    public Transfer(int userAccountNumber, ScreenOld atmScreen, BankDatabase atmBankDatabase, Keypad keypad) {
         super(userAccountNumber, atmScreen, atmBankDatabase);
         this.keypad = keypad;
     }

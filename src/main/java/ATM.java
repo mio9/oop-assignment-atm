@@ -1,8 +1,10 @@
 // ATM.java
 // Represents an automated teller machine
 
+import javax.swing.*;
+
 public class ATM {
-    private boolean userAuthenticated; // whether user is authenticated
+//    private boolean userAuthenticated; // whether user is authenticated
     private int currentAccountNumber; // current user's account number
     private Screen screen; // ATM's screen
     private Keypad keypad; // ATM's keypad
@@ -19,111 +21,151 @@ public class ATM {
 
     // no-argument ATM constructor initializes instance variables
     public ATM() {
-        userAuthenticated = false; // user is  not authenticated to start
+//        userAuthenticated = false; // user is  not authenticated to start
         currentAccountNumber = 0; // no current account number to start
-        screen = new Screen(); // create screen
+        screen = new Screen(this); // create screen
         keypad = new Keypad(); // create keypad
         cashDispenser = new CashDispenser(); // create cash dispenser
         depositSlot = new DepositSlot(); // create deposit slot
         bankDatabase = new BankDatabase(); // create acct info database
     } // end no-argument ATM constructor
 
+
+    public void start(){
+        // setup the ATM Window for screen
+        JFrame frame = new JFrame("Screen");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setTitle("Test ATM Screen");
+        frame.setContentPane(new Screen().getMainPanel());
+        frame.pack();
+        frame.setVisible(true);
+    }
+
+    public boolean isUserAuthenticated() {
+        return userAuthenticated;
+    }
+
+    public int getCurrentAccountNumber() {
+        return currentAccountNumber;
+    }
+
+    public Screen getScreen() {
+        return screen;
+    }
+
+    public Keypad getKeypad() {
+        return keypad;
+    }
+
+    public CashDispenser getCashDispenser() {
+        return cashDispenser;
+    }
+
+    public DepositSlot getDepositSlot() {
+        return depositSlot;
+    }
+
+    public BankDatabase getBankDatabase() {
+        return bankDatabase;
+    }
+
     // start ATM
-    public void run() {
-        // display main menu with login button
-
-        //todo
-        // handle login button click
-        // login
-        //main screen
-        // do transaction according to selection
-        // upon completion,
-        // logout
-
-    } // end method authenticateUser
+  //  @Deprecated
+//    public void run() {
+//        // display main menu with login button
+//
+//        //todo
+//        // handle login button click
+//        // login
+//        //main screen
+//        // do transaction according to selection
+//        // upon completion,
+//        // logout
+//
+//    } // end method authenticateUser
 
     // display the main menu and perform transactions
-    private void performTransactions() {
-        // local variable to store transaction currently being processed
-        Transaction currentTransaction = null;
-
-        boolean userExited = false; // user has not chosen to exit
-
-        // loop while user has not chosen option to exit system
-        while (!userExited) {
-            // show main menu and get user selection
-            int mainMenuSelection = displayMainMenu();
-
-            // decide how to proceed based on user's menu selection
-            switch (mainMenuSelection) {
-                // user chose to perform one of three transaction types
-                case BALANCE_INQUIRY:
-                case WITHDRAWAL:
-                case DEPOSIT:
-                case TRANSFER:
-
-                    // initialize as new object of chosen type
-                    currentTransaction =
-                            createTransaction(mainMenuSelection);
-                    if (mainMenuSelection == 3) {
-                        screen.displayMessageLine("Sorry! The deposit function is currently disabled, please contact bank staff for further information");
-                    } else {
-                        currentTransaction.execute(); // execute transaction
-                    }
-
-                    break;
-
-                case EXIT: // user chose to terminate session
-                    screen.displayMessageLine("\nExiting the system...");
-                    userExited = true; // this ATM session should end
-                    break;
-                default: // user did not enter an integer from 1-4
-                    screen.displayMessageLine(
-                            "\nYou did not enter a valid selection. Try again.");
-                    break;
-            } // end switch
-        } // end while
-    } // end method performTransactions
+//    private void performTransactions() {
+//        // local variable to store transaction currently being processed
+//        Transaction currentTransaction = null;
+//
+//        boolean userExited = false; // user has not chosen to exit
+//
+//        // loop while user has not chosen option to exit system
+//        while (!userExited) {
+//            // show main menu and get user selection
+//            int mainMenuSelection = displayMainMenu();
+//
+//            // decide how to proceed based on user's menu selection
+//            switch (mainMenuSelection) {
+//                // user chose to perform one of three transaction types
+//                case BALANCE_INQUIRY:
+//                case WITHDRAWAL:
+//                case DEPOSIT:
+//                case TRANSFER:
+//
+//                    // initialize as new object of chosen type
+//                    currentTransaction =
+//                            createTransaction(mainMenuSelection);
+//                    if (mainMenuSelection == 3) {
+//                        screen.displayMessageLine("Sorry! The deposit function is currently disabled, please contact bank staff for further information");
+//                    } else {
+//                        currentTransaction.execute(); // execute transaction
+//                    }
+//
+//                    break;
+//
+//                case EXIT: // user chose to terminate session
+//                    screen.displayMessageLine("\nExiting the system...");
+//                    userExited = true; // this ATM session should end
+//                    break;
+//                default: // user did not enter an integer from 1-4
+//                    screen.displayMessageLine(
+//                            "\nYou did not enter a valid selection. Try again.");
+//                    break;
+//            } // end switch
+//        } // end while
+//    } // end method performTransactions
 
     // display the main menu and return an input selection
-    private int displayMainMenu() {
-        screen.displayMessageLine("\nMain menu:");
-        screen.displayMessageLine("1 - View my balance");
-        screen.displayMessageLine("2 - Withdraw cash");
-        screen.displayMessageLine("3 - Deposit funds");
-        screen.displayMessageLine("4 - Transfer funds");
-        screen.displayMessageLine("5 - Exit\n");
-        screen.displayMessage("Enter a choice: ");
-        return keypad.getInput(); // return user's selection
-    } // end method displayMainMenu
+//    private int displayMainMenu() {
+//        screen.displayMessageLine("\nMain menu:");
+//        screen.displayMessageLine("1 - View my balance");
+//        screen.displayMessageLine("2 - Withdraw cash");
+//        screen.displayMessageLine("3 - Deposit funds");
+//        screen.displayMessageLine("4 - Transfer funds");
+//        screen.displayMessageLine("5 - Exit\n");
+//        screen.displayMessage("Enter a choice: ");
+//        return keypad.getInput(); // return user's selection
+//    } // end method displayMainMenu
 
     // return object of specified Transaction subclass
-    private Transaction createTransaction(int type) {
-        Transaction temp = null; // temporary Transaction variable
-
-        // determine which type of Transaction to create
-        switch (type) {
-            case BALANCE_INQUIRY: // create new BalanceInquiry transaction
-                temp = new BalanceInquiry(
-                        currentAccountNumber, screen, bankDatabase);
-                break;
-            case WITHDRAWAL: // create new Withdrawal transaction
-                temp = new Withdrawal(currentAccountNumber, screen,
-                        bankDatabase, keypad, cashDispenser);
-                break;
-            case DEPOSIT: // create new Deposit transaction
-                temp = new Deposit(currentAccountNumber, screen,
-                        bankDatabase, keypad, depositSlot);
-                break;
-            case TRANSFER:
-                temp = new Transfer(currentAccountNumber, screen,
-                        bankDatabase, keypad);
-
-                break;
-        } // end switch
-
-        return temp; // return the newly created object
-    } // end method createTransaction
+//    private Transaction createTransaction(int type) {
+//        Transaction temp = null; // temporary Transaction variable
+//
+//        // determine which type of Transaction to create
+//        switch (type) {
+//            case BALANCE_INQUIRY: // create new BalanceInquiry transaction
+//                temp = new BalanceInquiry(
+//                        currentAccountNumber, screen, bankDatabase);
+//                break;
+//            case WITHDRAWAL: // create new Withdrawal transaction
+//                temp = new Withdrawal(currentAccountNumber, screen,
+//                        bankDatabase, keypad, cashDispenser);
+//                break;
+//            case DEPOSIT: // create new Deposit transaction
+//                temp = new Deposit(currentAccountNumber, screen,
+//                        bankDatabase, keypad, depositSlot);
+//                break;
+//            case TRANSFER:
+//                temp = new Transfer(currentAccountNumber, screen,
+//                        bankDatabase, keypad);
+//
+//                break;
+//        } // end switch
+//
+//        return temp; // return the newly created object
+//    } // end method createTransaction
 } // end class ATM
 
 

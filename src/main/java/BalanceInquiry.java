@@ -4,7 +4,7 @@
 public class BalanceInquiry extends Transaction
 {
    // BalanceInquiry constructor
-   public BalanceInquiry( int userAccountNumber, Screen atmScreen, 
+   public BalanceInquiry( int userAccountNumber, ScreenOld atmScreen,
       BankDatabase atmBankDatabase )
    {
       super( userAccountNumber, atmScreen, atmBankDatabase );
@@ -15,7 +15,7 @@ public class BalanceInquiry extends Transaction
    {
       // get references to bank database and screen
       BankDatabase bankDatabase = getBankDatabase();
-      Screen screen = getScreen();
+      ScreenOld screen = getScreen();
 
       // get the available balance for the account involved
       double availableBalance = 

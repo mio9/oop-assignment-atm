@@ -10,7 +10,7 @@ public class Withdrawal extends Transaction {
     private final static int CANCELED = 7;
 
     // Withdrawal constructor
-    public Withdrawal(int userAccountNumber, Screen atmScreen,
+    public Withdrawal(int userAccountNumber, ScreenOld atmScreen,
                       BankDatabase atmBankDatabase, Keypad atmKeypad,
                       CashDispenser atmCashDispenser) {
         // initialize superclass variables
@@ -28,7 +28,7 @@ public class Withdrawal extends Transaction {
 
         // get references to bank database and screen
         BankDatabase bankDatabase = getBankDatabase();
-        Screen screen = getScreen();
+        ScreenOld screen = getScreen();
 
         // loop until cash is dispensed or the user cancels
         do {
@@ -89,7 +89,7 @@ public class Withdrawal extends Transaction {
     private int displayMenuOfAmounts() {
         int userChoice = 0; // local variable to store return value
 
-        Screen screen = getScreen(); // get screen reference
+        ScreenOld screen = getScreen(); // get screen reference
 
         // array of amounts to correspond to menu numbers
         int amounts[] = {0, 100, 200, 500, 1000, 2000};
