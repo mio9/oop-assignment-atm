@@ -3,27 +3,16 @@
 
 public class Withdrawal extends Transaction {
     private int amount; // amount to withdraw
-    private Keypad keypad; // reference to keypad
-    private CashDispenser cashDispenser; // reference to cash dispenser
 
-    // constant corresponding to menu option to cancel
-    private final static int CANCELED = 7;
+    public Withdrawal(ATM atm, int amount) {
+        super(atm);
+        this.amount = amount;
+    }
 
-    // Withdrawal constructor
-    public Withdrawal(int userAccountNumber, ScreenOld atmScreen,
-                      BankDatabase atmBankDatabase, Keypad atmKeypad,
-                      CashDispenser atmCashDispenser) {
-        // initialize superclass variables
-        super(userAccountNumber, atmScreen, atmBankDatabase);
 
-        // initialize references to keypad and cash dispenser
-        keypad = atmKeypad;
-        cashDispenser = atmCashDispenser;
-    } // end Withdrawal constructor
+// perform transaction
 
-    // perform transaction
-    public void execute() {
-        boolean cashDispensed = false; // cash was not dispensed yet
+    public int execute() {
         double availableBalance; // amount available for withdrawal
 
         // get references to bank database and screen
@@ -69,19 +58,19 @@ public class Withdrawal extends Transaction {
                                 "\nInsufficient funds in your account." +
                                         "\n\nPlease choose a smaller amount.");
                     } // end else
-                }else {
+                } else {
                     screen.displayMessageLine("\nYou can only withdraw multiples of HK$100!");
                 }
 
 
-            }
-            else // user chose cancel menu option
+            } else // user chose cancel menu option
             {
                 screen.displayMessageLine("\nCanceling transaction...");
-                return; // return to main menu because user canceled
+                return 0;
             } // end else
         } while (!cashDispensed);
 
+        return 0;
     } // end method execute
 
     // display a menu of withdrawal amounts and the option to cancel;

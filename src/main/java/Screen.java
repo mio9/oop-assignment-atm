@@ -35,6 +35,9 @@ public class Screen {
     private JLabel accountNumberLabel;
     private JPanel loadingPanel;
     private JLabel loadingLabel;
+    private JTextField withdrawAmountField;
+    private JButton withdrawButton2;
+    private JPanel withdrawCompletePanel;
     private ATM atm;
 
     public Screen(ATM atm) {
@@ -66,7 +69,10 @@ public class Screen {
         //main menu
         exitButton.addActionListener(e -> {
             atm.setCurrentAccountNumber(0);
-            switchTo(loginPanel);
+            //eject card
+            //thank you for using
+
+            load(loginPanel);
         });
         depositButton.addActionListener(e -> JOptionPane.showMessageDialog(atm.getFrame(), "Deposit function is not yet ready. Please try again later or contact our staff", "Function Not Ready", JOptionPane.INFORMATION_MESSAGE));
         transferButton.addActionListener(e -> switchTo(transferPanel));
@@ -83,7 +89,22 @@ public class Screen {
 
         withdrawButton1.addActionListener(e -> switchTo(withdrawlPanel));
 
+        // withdraw page
+        withdrawButton2.addActionListener(e -> {
+            int withdrawAmount = Integer.parseInt(withdrawAmountField.getText());
+            if (withdrawAmount % 100 != 0||withdrawAmount<=0) {
+                JOptionPane.showMessageDialog(atm.getFrame(), "This ATM provides only HK$100 and HKD500 cash. Please correct your amount and proceed.", "Unable to withdraw", JOptionPane.WARNING_MESSAGE);
+                withdrawAmountField.setText("");
+                return;
+            }
+            int confirmation = JOptionPane.showConfirmDialog(atm.getFrame(), "HK$" + withdrawAmount + " will be withdrawn, confirm the withdrawal?", "Confirmation", JOptionPane.YES_NO_OPTION);
 
+            // confirm
+            // $400 withdrawal accepted, please take your card
+            // enter
+            // Please take your fucking cash
+            //
+        });
     }
 
     public JPanel getMainPanel() {
@@ -130,6 +151,10 @@ public class Screen {
         };
         Timer t = new Timer("Timer");
         t.scheduleAtFixedRate(update, 1000L, 1000L);
+    }
+
+    private void thankyouAndExit() {
+
     }
 
     {
@@ -227,11 +252,25 @@ public class Screen {
         transferPanel.setLayout(new com.intellij.uiDesigner.core.GridLayoutManager(1, 1, new Insets(0, 0, 0, 0), -1, -1));
         switchablePanel.add(transferPanel, "Card4");
         withdrawlPanel = new JPanel();
-        withdrawlPanel.setLayout(new com.intellij.uiDesigner.core.GridLayoutManager(1, 1, new Insets(0, 0, 0, 0), -1, -1));
+        withdrawlPanel.setLayout(new com.intellij.uiDesigner.core.GridLayoutManager(3, 3, new Insets(0, 0, 0, 0), -1, -1));
         switchablePanel.add(withdrawlPanel, "Card5");
         final JLabel label7 = new JLabel();
-        label7.setText("Label");
-        withdrawlPanel.add(label7, new com.intellij.uiDesigner.core.GridConstraints(0, 0, 1, 1, com.intellij.uiDesigner.core.GridConstraints.ANCHOR_WEST, com.intellij.uiDesigner.core.GridConstraints.FILL_NONE, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, null, null, null, 0, false));
+        Font label7Font = this.$$$getFont$$$(null, -1, 14, label7.getFont());
+        if (label7Font != null) label7.setFont(label7Font);
+        label7.setText("Please enter the amount to withdraw ");
+        withdrawlPanel.add(label7, new com.intellij.uiDesigner.core.GridConstraints(0, 1, 1, 2, com.intellij.uiDesigner.core.GridConstraints.ANCHOR_WEST, com.intellij.uiDesigner.core.GridConstraints.FILL_NONE, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, null, null, null, 0, false));
+        withdrawAmountField = new JTextField();
+        Font withdrawAmountFieldFont = this.$$$getFont$$$("Consolas", Font.BOLD, 16, withdrawAmountField.getFont());
+        if (withdrawAmountFieldFont != null) withdrawAmountField.setFont(withdrawAmountFieldFont);
+        withdrawlPanel.add(withdrawAmountField, new com.intellij.uiDesigner.core.GridConstraints(1, 1, 1, 2, com.intellij.uiDesigner.core.GridConstraints.ANCHOR_WEST, com.intellij.uiDesigner.core.GridConstraints.FILL_HORIZONTAL, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_WANT_GROW, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, new Dimension(-1, 30), new Dimension(150, -1), null, 0, false));
+        withdrawButton2 = new JButton();
+        withdrawButton2.setText("Withdraw");
+        withdrawlPanel.add(withdrawButton2, new com.intellij.uiDesigner.core.GridConstraints(2, 2, 1, 1, com.intellij.uiDesigner.core.GridConstraints.ANCHOR_CENTER, com.intellij.uiDesigner.core.GridConstraints.FILL_HORIZONTAL, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_CAN_SHRINK | com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_CAN_GROW, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, null, null, null, 0, false));
+        final com.intellij.uiDesigner.core.Spacer spacer1 = new com.intellij.uiDesigner.core.Spacer();
+        withdrawlPanel.add(spacer1, new com.intellij.uiDesigner.core.GridConstraints(2, 1, 1, 1, com.intellij.uiDesigner.core.GridConstraints.ANCHOR_CENTER, com.intellij.uiDesigner.core.GridConstraints.FILL_HORIZONTAL, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_WANT_GROW, 1, null, null, null, 0, false));
+        final JLabel label8 = new JLabel();
+        label8.setText("HK$");
+        withdrawlPanel.add(label8, new com.intellij.uiDesigner.core.GridConstraints(1, 0, 1, 1, com.intellij.uiDesigner.core.GridConstraints.ANCHOR_WEST, com.intellij.uiDesigner.core.GridConstraints.FILL_NONE, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, null, null, null, 0, false));
         depositPanel = new JPanel();
         depositPanel.setLayout(new com.intellij.uiDesigner.core.GridLayoutManager(1, 1, new Insets(0, 0, 0, 0), -1, -1));
         switchablePanel.add(depositPanel, "Card6");
@@ -243,6 +282,12 @@ public class Screen {
         if (loadingLabelFont != null) loadingLabel.setFont(loadingLabelFont);
         loadingLabel.setText("Please wait");
         loadingPanel.add(loadingLabel, new com.intellij.uiDesigner.core.GridConstraints(0, 0, 1, 1, com.intellij.uiDesigner.core.GridConstraints.ANCHOR_CENTER, com.intellij.uiDesigner.core.GridConstraints.FILL_NONE, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, null, null, null, 0, false));
+        withdrawCompletePanel = new JPanel();
+        withdrawCompletePanel.setLayout(new com.intellij.uiDesigner.core.GridLayoutManager(1, 1, new Insets(0, 0, 0, 0), -1, -1));
+        switchablePanel.add(withdrawCompletePanel, "Card8");
+        final JLabel label9 = new JLabel();
+        label9.setText("");
+        withdrawCompletePanel.add(label9, new com.intellij.uiDesigner.core.GridConstraints(0, 0, 1, 1, com.intellij.uiDesigner.core.GridConstraints.ANCHOR_WEST, com.intellij.uiDesigner.core.GridConstraints.FILL_NONE, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, null, null, null, 0, false));
         devSwitcherPanel = new JPanel();
         devSwitcherPanel.setLayout(new com.intellij.uiDesigner.core.GridLayoutManager(3, 3, new Insets(0, 0, 0, 0), -1, -1));
         mainPanel.add(devSwitcherPanel, new com.intellij.uiDesigner.core.GridConstraints(0, 0, 1, 1, com.intellij.uiDesigner.core.GridConstraints.ANCHOR_CENTER, com.intellij.uiDesigner.core.GridConstraints.FILL_BOTH, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_CAN_SHRINK | com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_CAN_GROW, 1, null, new Dimension(-1, 100), new Dimension(-1, 100), 0, false));

@@ -32,7 +32,6 @@ public class Transfer extends Transaction {
 
     }
 
-
     private Account promptAccount() {
         getScreen().displayMessage("Please enter the account you want to transfer to: ");
         int destAccountNumber = keypad.getInput();
