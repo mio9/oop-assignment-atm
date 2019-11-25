@@ -11,6 +11,7 @@ public class ATM {
     private CashDispenser cashDispenser; // ATM's cash dispenser
     private DepositSlot depositSlot; // ATM's deposit slot
     private BankDatabase bankDatabase; // account information database
+    private JFrame frame;
 
     // constants corresponding to main menu options
     private static final int BALANCE_INQUIRY = 1;
@@ -33,20 +34,21 @@ public class ATM {
 
     public void start(){
         // setup the ATM Window for screen
-        JFrame frame = new JFrame("Screen");
+        frame = new JFrame("Screen");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setTitle("Test ATM Screen");
-        frame.setContentPane(new Screen().getMainPanel());
+        frame.setContentPane(screen.getMainPanel());
         frame.pack();
         frame.setVisible(true);
     }
 
-    public boolean isUserAuthenticated() {
-        return userAuthenticated;
-    }
 
     public int getCurrentAccountNumber() {
         return currentAccountNumber;
+    }
+
+    public void setCurrentAccountNumber(int currentAccountNumber) {
+        this.currentAccountNumber = currentAccountNumber;
     }
 
     public Screen getScreen() {
@@ -67,6 +69,10 @@ public class ATM {
 
     public BankDatabase getBankDatabase() {
         return bankDatabase;
+    }
+
+    public JFrame getFrame() {
+        return frame;
     }
 
     // start ATM
