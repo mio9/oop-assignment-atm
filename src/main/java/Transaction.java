@@ -2,14 +2,26 @@
 // Abstract superclass Transaction represents an ATM transaction
 
 public abstract class Transaction {
+    enum Status{
+        SUCCESS,
+        WITHDRAW_AMOUNT_NOT_SUPPORTED,
+        WITHDRAW_AMOUNT_MORE_THAN_BALANCE,
+        TRANSFER_INVALID_ACCOUNT,
+        TRANSFER_AMOUNT_MORE_THAN_BALANCE,
+        WITHDRAW_DISPENSER_NOT_ENOUGH_CASH
+    }
     private ATM atm; //the atm object
 
     public Transaction(ATM atm) {
         this.atm = atm;
     }
 
+    public ATM getAtm() {
+        return atm;
+    }
+
     // perform the transaction (overridden by each subclass)
-    abstract public int execute();
+    abstract public Status execute();
 } // end class Transaction
 
 

@@ -69,6 +69,7 @@ public class Screen {
         //main menu
         exitButton.addActionListener(e -> {
             atm.setCurrentAccountNumber(0);
+            //todo
             //eject card
             //thank you for using
 
@@ -92,12 +93,24 @@ public class Screen {
         // withdraw page
         withdrawButton2.addActionListener(e -> {
             int withdrawAmount = Integer.parseInt(withdrawAmountField.getText());
-            if (withdrawAmount % 100 != 0||withdrawAmount<=0) {
-                JOptionPane.showMessageDialog(atm.getFrame(), "This ATM provides only HK$100 and HKD500 cash. Please correct your amount and proceed.", "Unable to withdraw", JOptionPane.WARNING_MESSAGE);
-                withdrawAmountField.setText("");
-                return;
+            Withdrawal withdrawalTransaction = new Withdrawal(atm, withdrawAmount);
+
+            Transaction.Status status = withdrawalTransaction.execute();
+
+            switch (status) {
+                case SUCCESS:
+
+                    break;
+                case WITHDRAW_AMOUNT_NOT_SUPPORTED:
+                    JOptionPane.showMessageDialog(atm.getFrame(), "This ATM provides only HK$100 and HKD500 cash. Please correct your amount and proceed.", "Unable to withdraw", JOptionPane.WARNING_MESSAGE);
+                    withdrawAmountField.setText("");
+                    break;
+                case WITHDRAW_AMOUNT_MORE_THAN_BALANCE:
+
+                    break;
+                case WITHDRAW_DISPENSER_NOT_ENOUGH_CASH:
             }
-            int confirmation = JOptionPane.showConfirmDialog(atm.getFrame(), "HK$" + withdrawAmount + " will be withdrawn, confirm the withdrawal?", "Confirmation", JOptionPane.YES_NO_OPTION);
+
 
             // confirm
             // $400 withdrawal accepted, please take your card
