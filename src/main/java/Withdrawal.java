@@ -1,143 +1,119 @@
 // Withdrawal.java
 // Represents a withdrawal ATM transaction
 
+import javax.swing.*;
+
 public class Withdrawal extends Transaction {
     private int amount; // amount to withdraw
-    private Keypad keypad; // reference to keypad
-    private CashDispenser cashDispenser; // reference to cash dispenser
 
-    // constant corresponding to menu option to cancel
-    private final static int CANCELED = 7;
+    public Withdrawal(ATM atm, int amount) {
+        super(atm);
+        this.amount = amount;
+    }
 
-    // Withdrawal constructor
-    public Withdrawal(int userAccountNumber, Screen atmScreen,
-                      BankDatabase atmBankDatabase, Keypad atmKeypad,
-                      CashDispenser atmCashDispenser) {
-        // initialize superclass variables
-        super(userAccountNumber, atmScreen, atmBankDatabase);
 
-        // initialize references to keypad and cash dispenser
-        keypad = atmKeypad;
-        cashDispenser = atmCashDispenser;
-    } // end Withdrawal constructor
+// perform transaction
 
-    // perform transaction
-    public void execute() {
-        boolean cashDispensed = false; // cash was not dispensed yet
-        double availableBalance; // amount available for withdrawal
+    public Transaction.Status execute() {
+        double availableBalance = getAtm().getBankDatabase().getAvailableBalance(getAtm().getCurrentAccountNumber()); // amount available for withdrawal
 
         // get references to bank database and screen
-        BankDatabase bankDatabase = getBankDatabase();
-        Screen screen = getScreen();
+        BankDatabase bankDatabase = getAtm().getBankDatabase();
+        Screen screen = getAtm().getScreen();
+        Account thisAccount = bankDatabase.getAccount(getAtm().getCurrentAccountNumber());
 
-        // loop until cash is dispensed or the user cancels
-        do {
-            // obtain a chosen withdrawal amount from the user
-            amount = displayMenuOfAmounts();
+        if (amount % 100 == 0 && amount > 0) {
+            // check whether the user has enough money in the account
+            if (thisAccount instanceof CurrentAccount ? amount <= availableBalance + ((CurrentAccount) thisAccount).getOverdrawnLimit() : amount <= thisAccount.getAvailableBalance()) {
+                // check whether the cash dispenser has enough money
+                if (getAtm().getCashDispenser().isSufficientCashAvailable(amount)) {
+                    int confirmation = JOptionPane.showConfirmDialog(getAtm().getFrame(), "HK$" + amount + " will be withdrawn, confirm the withdrawal?", "Confirmation", JOptionPane.OK_CANCEL_OPTION);
+                    // yes, confirm
+                    if (confirmation == 0) {
+                        bankDatabase.debit(getAtm().getCurrentAccountNumber(), amount);
+                        getAtm().getCashDispenser().dispenseCash(amount); // dispense cash
+//                    cashDispensed = true; // cash was dispensed
+                        return Status.SUCCESS;
+                    } else {
+                        return Status.CANCEL;
+                    }
+//                    System.out.println("confirmation = " + confirmation);
+                    // update the account involved to reflect withdrawal
 
-            // check whether user chose a withdrawal amount or canceled
-            if (amount != CANCELED) {
-                // get available balance of account involved
-                availableBalance =
-                        bankDatabase.getAvailableBalance(getAccountNumber());
-                Account thisAccount = bankDatabase.getAccount(getAccountNumber());
+                    // instruct user to take cash
 
-                // check if it's dispensable by the ATM (divisible by 100)
-                if (amount % 100 == 0) {
-                    // check whether the user has enough money in the account
-                    if (thisAccount instanceof CurrentAccount ? amount <= availableBalance + ((CurrentAccount) thisAccount).getOverdrawnLimit() : amount <= thisAccount.getAvailableBalance()) {
-                        // check whether the cash dispenser has enough money
-                        if (cashDispenser.isSufficientCashAvailable(amount)) {
-                            // update the account involved to reflect withdrawal
-                            bankDatabase.debit(getAccountNumber(), amount);
-
-                            cashDispenser.dispenseCash(amount); // dispense cash
-                            cashDispensed = true; // cash was dispensed
-
-                            // instruct user to take cash
-                            screen.displayMessageLine(
-                                    "\n$" + amount + " is withdrawn. Please take your cash now.");
-                        } // end if
-                        else // cash dispenser does not have enough cash
-                            screen.displayMessageLine(
-                                    "\nInsufficient cash available in the ATM." +
-                                            "\n\nPlease choose a smaller amount.");
-                    } // end if
-                    else // not enough money available in user's account
-                    {
-                        screen.displayMessageLine(
-                                "\nInsufficient funds in your account." +
-                                        "\n\nPlease choose a smaller amount.");
-                    } // end else
-                }else {
-                    screen.displayMessageLine("\nYou can only withdraw multiples of HK$100!");
-                }
-
-
-            }
-            else // user chose cancel menu option
+                } // end if
+                else // cash dispenser does not have enough cash
+                    return Status.WITHDRAW_DISPENSER_NOT_ENOUGH_CASH;
+            } // end if
+            else // not enough money available in user's account
             {
-                screen.displayMessageLine("\nCanceling transaction...");
-                return; // return to main menu because user canceled
+                return Status.WITHDRAW_AMOUNT_MORE_THAN_BALANCE;
             } // end else
-        } while (!cashDispensed);
+        } else {
+            return Status.WITHDRAW_AMOUNT_NOT_SUPPORTED;
+        }
 
-    } // end method execute
+
+    }
+
 
     // display a menu of withdrawal amounts and the option to cancel;
     // return the chosen amount or 0 if the user chooses to cancel
-    private int displayMenuOfAmounts() {
-        int userChoice = 0; // local variable to store return value
 
-        Screen screen = getScreen(); // get screen reference
+//    private int displayMenuOfAmounts() {
+//        int userChoice = 0; // local variable to store return value
+//
+//        ScreenOld screen = getScreen(); // get screen reference
+//
+//        // array of amounts to correspond to menu numbers
+//        int amounts[] = {0, 100, 200, 500, 1000, 2000};
+//
+//        // loop while no valid choice has been made
+//        while (userChoice == 0) {
+//            // display the menu
+//            screen.displayMessageLine("\nWithdrawal Menu:");
+//            screen.displayMessageLine("1 - $100");
+//            screen.displayMessageLine("2 - $200");
+//            screen.displayMessageLine("3 - $500");
+//            screen.displayMessageLine("4 - $1000");
+//            screen.displayMessageLine("5 - $2000");
+//            screen.displayMessageLine("6 - Other..");
+//            screen.displayMessageLine("7 - Cancel");
+//            screen.displayMessage("\nChoose a withdrawal amount: ");
+//
+//            int input = keypad.getInput(); // get user input through keypad
+//
+//            // determine how to proceed based on the input value
+//            switch (input) {
+//                case 1: // if the user chose a withdrawal amount
+//                case 2: // (i.e., chose option 1, 2, 3, 4 or 5), return the
+//                case 3: // corresponding amount from amounts array
+//                case 4:
+//                case 5:
+//                    userChoice = amounts[input]; // save user's choice
+//                    break;
+//                case 6:
+//                    userChoice = promptAmount();
+//                    break;
+//                case CANCELED: // the user chose to cancel
+//                    userChoice = CANCELED; // save user's choice
+//                    break;
+//                default: // the user did not enter a value from 1-6
+//                    screen.displayMessageLine(
+//                            "\nIvalid selection. Try again.");
+//            } // end switch
+//        } // end while
+//
+//        return userChoice; // return withdrawal amount or CANCELED
+//    } // end method displayMenuOfAmounts
 
-        // array of amounts to correspond to menu numbers
-        int amounts[] = {0, 100, 200, 500, 1000, 2000};
 
-        // loop while no valid choice has been made
-        while (userChoice == 0) {
-            // display the menu
-            screen.displayMessageLine("\nWithdrawal Menu:");
-            screen.displayMessageLine("1 - $100");
-            screen.displayMessageLine("2 - $200");
-            screen.displayMessageLine("3 - $500");
-            screen.displayMessageLine("4 - $1000");
-            screen.displayMessageLine("5 - $2000");
-            screen.displayMessageLine("6 - Other..");
-            screen.displayMessageLine("7 - Cancel");
-            screen.displayMessage("\nChoose a withdrawal amount: ");
-
-            int input = keypad.getInput(); // get user input through keypad
-
-            // determine how to proceed based on the input value
-            switch (input) {
-                case 1: // if the user chose a withdrawal amount
-                case 2: // (i.e., chose option 1, 2, 3, 4 or 5), return the
-                case 3: // corresponding amount from amounts array
-                case 4:
-                case 5:
-                    userChoice = amounts[input]; // save user's choice
-                    break;
-                case 6:
-                    userChoice = promptAmount();
-                    break;
-                case CANCELED: // the user chose to cancel
-                    userChoice = CANCELED; // save user's choice
-                    break;
-                default: // the user did not enter a value from 1-6
-                    screen.displayMessageLine(
-                            "\nIvalid selection. Try again.");
-            } // end switch
-        } // end while
-
-        return userChoice; // return withdrawal amount or CANCELED
-    } // end method displayMenuOfAmounts
-
-    private int promptAmount() {
-        getScreen().displayMessageLine("");
-        getScreen().displayMessage("Please enter the amount you want to withdraw: ");
-        return keypad.getInput();
-    }
+//    private int promptAmount() {
+//        getScreen().displayMessageLine("");
+//        getScreen().displayMessage("Please enter the amount you want to withdraw: ");
+//        return keypad.getInput();
+//    }
 } // end class Withdrawal
 
 

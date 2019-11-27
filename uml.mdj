@@ -1100,7 +1100,7 @@
 											"top": 1087,
 											"width": 645.63916015625,
 											"height": 13,
-											"text": "«constructor»+BalanceInquiry(userAccountNumber: int, atmScreen: Screen, atmBankDatabase: BankDatabase)",
+											"text": "«constructor»+BalanceInquiry(userAccountNumber: int, atmScreen: ScreenOld, atmBankDatabase: BankDatabase)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -4105,7 +4105,7 @@
 											"top": 607,
 											"width": 259.0478515625,
 											"height": 13,
-											"text": "Screen"
+											"text": "ScreenOld"
 										},
 										{
 											"_type": "LabelView",
@@ -4709,7 +4709,7 @@
 											"top": 580,
 											"width": 627.07861328125,
 											"height": 13,
-											"text": "«constructor»+Transaction(userAccountNumber: int, atmScreen: Screen, atmBankDatabase: BankDatabase)",
+											"text": "«constructor»+Transaction(userAccountNumber: int, atmScreen: ScreenOld, atmBankDatabase: BankDatabase)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -4743,7 +4743,7 @@
 											"top": 610,
 											"width": 627.07861328125,
 											"height": 13,
-											"text": "+getScreen(): Screen",
+											"text": "+getScreen(): ScreenOld",
 											"horizontalAlignment": 0
 										},
 										{
@@ -5737,7 +5737,7 @@
 											"top": 1091,
 											"width": 962.1015625,
 											"height": 13,
-											"text": "«constructor»+Withdrawal(userAccountNumber: int, atmScreen: Screen, atmBankDatabase: BankDatabase, atmKeypad: Keypad, atmCashDispenser: CashDispenser)",
+											"text": "«constructor»+Withdrawal(userAccountNumber: int, atmScreen: ScreenOld, atmBankDatabase: BankDatabase, atmKeypad: Keypad, atmCashDispenser: CashDispenser)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -6637,7 +6637,7 @@
 											"top": 875,
 											"width": 897.09521484375,
 											"height": 13,
-											"text": "«constructor»+Deposit(userAccountNumber: int, atmScreen: Screen, atmBankDatabase: BankDatabase, atmKeypad: Keypad, atmDepositSlot: DepositSlot)",
+											"text": "«constructor»+Deposit(userAccountNumber: int, atmScreen: ScreenOld, atmBankDatabase: BankDatabase, atmKeypad: Keypad, atmDepositSlot: DepositSlot)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -7199,7 +7199,7 @@
 					"_parent": {
 						"$ref": "AAAAAAFt7TocIlp5s3o="
 					},
-					"name": "Screen",
+					"name": "ScreenOld",
 					"operations": [
 						{
 							"_type": "UMLOperation",
@@ -8547,7 +8547,7 @@
 											"font": "Arial;13;0",
 											"width": 645.63916015625,
 											"height": 13,
-											"text": "«constructor»+BalanceInquiry(userAccountNumber: int, atmScreen: Screen, atmBankDatabase: BankDatabase)",
+											"text": "«constructor»+BalanceInquiry(userAccountNumber: int, atmScreen: ScreenOld, atmBankDatabase: BankDatabase)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -9313,7 +9313,7 @@
 											"font": "Arial;13;0",
 											"width": 897.09521484375,
 											"height": 13,
-											"text": "«constructor»+Deposit(userAccountNumber: int, atmScreen: Screen, atmBankDatabase: BankDatabase, atmKeypad: Keypad, atmDepositSlot: DepositSlot)",
+											"text": "«constructor»+Deposit(userAccountNumber: int, atmScreen: ScreenOld, atmBankDatabase: BankDatabase, atmKeypad: Keypad, atmDepositSlot: DepositSlot)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -9850,7 +9850,7 @@
 											"top": 272,
 											"width": 43.36083984375,
 											"height": 13,
-											"text": "Screen"
+											"text": "ScreenOld"
 										},
 										{
 											"_type": "LabelView",
@@ -10165,7 +10165,7 @@
 											"font": "Arial;13;0",
 											"width": 627.07861328125,
 											"height": 13,
-											"text": "«constructor»+Transaction(userAccountNumber: int, atmScreen: Screen, atmBankDatabase: BankDatabase)",
+											"text": "«constructor»+Transaction(userAccountNumber: int, atmScreen: ScreenOld, atmBankDatabase: BankDatabase)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -10197,7 +10197,7 @@
 											"font": "Arial;13;0",
 											"width": 123.92529296875,
 											"height": 13,
-											"text": "+getScreen(): Screen",
+											"text": "+getScreen(): ScreenOld",
 											"horizontalAlignment": 0
 										},
 										{
@@ -10448,7 +10448,7 @@
 											"font": "Arial;13;0",
 											"width": 962.1015625,
 											"height": 13,
-											"text": "«constructor»+Withdrawal(userAccountNumber: int, atmScreen: Screen, atmBankDatabase: BankDatabase, atmKeypad: Keypad, atmCashDispenser: CashDispenser)",
+											"text": "«constructor»+Withdrawal(userAccountNumber: int, atmScreen: ScreenOld, atmBankDatabase: BankDatabase, atmKeypad: Keypad, atmCashDispenser: CashDispenser)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -12019,7 +12019,7 @@
 											"font": "Arial;13;0",
 											"width": 645.63916015625,
 											"height": 13,
-											"text": "«constructor»+BalanceInquiry(userAccountNumber: int, atmScreen: Screen, atmBankDatabase: BankDatabase)",
+											"text": "«constructor»+BalanceInquiry(userAccountNumber: int, atmScreen: ScreenOld, atmBankDatabase: BankDatabase)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -12785,7 +12785,7 @@
 											"font": "Arial;13;0",
 											"width": 897.09521484375,
 											"height": 13,
-											"text": "«constructor»+Deposit(userAccountNumber: int, atmScreen: Screen, atmBankDatabase: BankDatabase, atmKeypad: Keypad, atmDepositSlot: DepositSlot)",
+											"text": "«constructor»+Deposit(userAccountNumber: int, atmScreen: ScreenOld, atmBankDatabase: BankDatabase, atmKeypad: Keypad, atmDepositSlot: DepositSlot)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -13322,7 +13322,7 @@
 											"top": 82,
 											"width": 43.36083984375,
 											"height": 13,
-											"text": "Screen"
+											"text": "ScreenOld"
 										},
 										{
 											"_type": "LabelView",
@@ -13637,7 +13637,7 @@
 											"font": "Arial;13;0",
 											"width": 627.07861328125,
 											"height": 13,
-											"text": "«constructor»+Transaction(userAccountNumber: int, atmScreen: Screen, atmBankDatabase: BankDatabase)",
+											"text": "«constructor»+Transaction(userAccountNumber: int, atmScreen: ScreenOld, atmBankDatabase: BankDatabase)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -13669,7 +13669,7 @@
 											"font": "Arial;13;0",
 											"width": 123.92529296875,
 											"height": 13,
-											"text": "+getScreen(): Screen",
+											"text": "+getScreen(): ScreenOld",
 											"horizontalAlignment": 0
 										},
 										{
@@ -13920,7 +13920,7 @@
 											"font": "Arial;13;0",
 											"width": 962.1015625,
 											"height": 13,
-											"text": "«constructor»+Withdrawal(userAccountNumber: int, atmScreen: Screen, atmBankDatabase: BankDatabase, atmKeypad: Keypad, atmCashDispenser: CashDispenser)",
+											"text": "«constructor»+Withdrawal(userAccountNumber: int, atmScreen: ScreenOld, atmBankDatabase: BankDatabase, atmKeypad: Keypad, atmCashDispenser: CashDispenser)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -20704,7 +20704,7 @@
 					"_parent": {
 						"$ref": "AAAAAAFuARp4+VY//Js="
 					},
-					"name": "Screen",
+					"name": "ScreenOld",
 					"operations": [
 						{
 							"_type": "UMLOperation",
@@ -22517,7 +22517,7 @@
 											"font": "Arial;13;0",
 											"width": 645.63916015625,
 											"height": 13,
-											"text": "«constructor»+BalanceInquiry(userAccountNumber: int, atmScreen: Screen, atmBankDatabase: BankDatabase)",
+											"text": "«constructor»+BalanceInquiry(userAccountNumber: int, atmScreen: ScreenOld, atmBankDatabase: BankDatabase)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -23533,7 +23533,7 @@
 											"font": "Arial;13;0",
 											"width": 897.09521484375,
 											"height": 13,
-											"text": "«constructor»+Deposit(userAccountNumber: int, atmScreen: Screen, atmBankDatabase: BankDatabase, atmKeypad: Keypad, atmDepositSlot: DepositSlot)",
+											"text": "«constructor»+Deposit(userAccountNumber: int, atmScreen: ScreenOld, atmBankDatabase: BankDatabase, atmKeypad: Keypad, atmDepositSlot: DepositSlot)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -24336,7 +24336,7 @@
 											"top": 289.5,
 											"width": 43.36083984375,
 											"height": 13,
-											"text": "Screen"
+											"text": "ScreenOld"
 										},
 										{
 											"_type": "LabelView",
@@ -24651,7 +24651,7 @@
 											"font": "Arial;13;0",
 											"width": 627.07861328125,
 											"height": 13,
-											"text": "«constructor»+Transaction(userAccountNumber: int, atmScreen: Screen, atmBankDatabase: BankDatabase)",
+											"text": "«constructor»+Transaction(userAccountNumber: int, atmScreen: ScreenOld, atmBankDatabase: BankDatabase)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -24683,7 +24683,7 @@
 											"font": "Arial;13;0",
 											"width": 123.92529296875,
 											"height": 13,
-											"text": "+getScreen(): Screen",
+											"text": "+getScreen(): ScreenOld",
 											"horizontalAlignment": 0
 										},
 										{
@@ -24899,7 +24899,7 @@
 											"font": "Arial;13;0",
 											"width": 708.017578125,
 											"height": 13,
-											"text": "«constructor»+Transfer(userAccountNumber: int, atmScreen: Screen, atmBankDatabase: BankDatabase, keypad: Keypad)",
+											"text": "«constructor»+Transfer(userAccountNumber: int, atmScreen: ScreenOld, atmBankDatabase: BankDatabase, keypad: Keypad)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -25166,7 +25166,7 @@
 											"font": "Arial;13;0",
 											"width": 962.1015625,
 											"height": 13,
-											"text": "«constructor»+Withdrawal(userAccountNumber: int, atmScreen: Screen, atmBankDatabase: BankDatabase, atmKeypad: Keypad, atmCashDispenser: CashDispenser)",
+											"text": "«constructor»+Withdrawal(userAccountNumber: int, atmScreen: ScreenOld, atmBankDatabase: BankDatabase, atmKeypad: Keypad, atmCashDispenser: CashDispenser)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -27088,7 +27088,7 @@
 											"font": "Arial;13;0",
 											"width": 645.63916015625,
 											"height": 13,
-											"text": "«constructor»+BalanceInquiry(userAccountNumber: int, atmScreen: Screen, atmBankDatabase: BankDatabase)",
+											"text": "«constructor»+BalanceInquiry(userAccountNumber: int, atmScreen: ScreenOld, atmBankDatabase: BankDatabase)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -28104,7 +28104,7 @@
 											"font": "Arial;13;0",
 											"width": 897.09521484375,
 											"height": 13,
-											"text": "«constructor»+Deposit(userAccountNumber: int, atmScreen: Screen, atmBankDatabase: BankDatabase, atmKeypad: Keypad, atmDepositSlot: DepositSlot)",
+											"text": "«constructor»+Deposit(userAccountNumber: int, atmScreen: ScreenOld, atmBankDatabase: BankDatabase, atmKeypad: Keypad, atmDepositSlot: DepositSlot)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -28907,7 +28907,7 @@
 											"top": 82,
 											"width": 43.36083984375,
 											"height": 13,
-											"text": "Screen"
+											"text": "ScreenOld"
 										},
 										{
 											"_type": "LabelView",
@@ -29222,7 +29222,7 @@
 											"font": "Arial;13;0",
 											"width": 627.07861328125,
 											"height": 13,
-											"text": "«constructor»+Transaction(userAccountNumber: int, atmScreen: Screen, atmBankDatabase: BankDatabase)",
+											"text": "«constructor»+Transaction(userAccountNumber: int, atmScreen: ScreenOld, atmBankDatabase: BankDatabase)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -29254,7 +29254,7 @@
 											"font": "Arial;13;0",
 											"width": 123.92529296875,
 											"height": 13,
-											"text": "+getScreen(): Screen",
+											"text": "+getScreen(): ScreenOld",
 											"horizontalAlignment": 0
 										},
 										{
@@ -29470,7 +29470,7 @@
 											"font": "Arial;13;0",
 											"width": 708.017578125,
 											"height": 13,
-											"text": "«constructor»+Transfer(userAccountNumber: int, atmScreen: Screen, atmBankDatabase: BankDatabase, keypad: Keypad)",
+											"text": "«constructor»+Transfer(userAccountNumber: int, atmScreen: ScreenOld, atmBankDatabase: BankDatabase, keypad: Keypad)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -29737,7 +29737,7 @@
 											"font": "Arial;13;0",
 											"width": 962.1015625,
 											"height": 13,
-											"text": "«constructor»+Withdrawal(userAccountNumber: int, atmScreen: Screen, atmBankDatabase: BankDatabase, atmKeypad: Keypad, atmCashDispenser: CashDispenser)",
+											"text": "«constructor»+Withdrawal(userAccountNumber: int, atmScreen: ScreenOld, atmBankDatabase: BankDatabase, atmKeypad: Keypad, atmCashDispenser: CashDispenser)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -36367,7 +36367,7 @@
 											"top": 516,
 											"width": 627.07861328125,
 											"height": 13,
-											"text": "«constructor»+Transaction(userAccountNumber: int, atmScreen: Screen, atmBankDatabase: BankDatabase)",
+											"text": "«constructor»+Transaction(userAccountNumber: int, atmScreen: ScreenOld, atmBankDatabase: BankDatabase)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -36401,7 +36401,7 @@
 											"top": 546,
 											"width": 627.07861328125,
 											"height": 13,
-											"text": "+getScreen(): Screen",
+											"text": "+getScreen(): ScreenOld",
 											"horizontalAlignment": 0
 										},
 										{
@@ -39514,7 +39514,7 @@
 											"top": 1007,
 											"width": 259.0478515625,
 											"height": 13,
-											"text": "Screen"
+											"text": "ScreenOld"
 										},
 										{
 											"_type": "LabelView",
@@ -40369,7 +40369,7 @@
 											"top": 855,
 											"width": 708.017578125,
 											"height": 13,
-											"text": "«constructor»+Transfer(userAccountNumber: int, atmScreen: Screen, atmBankDatabase: BankDatabase, keypad: Keypad)",
+											"text": "«constructor»+Transfer(userAccountNumber: int, atmScreen: ScreenOld, atmBankDatabase: BankDatabase, keypad: Keypad)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -41551,7 +41551,7 @@
 											"top": 1227,
 											"width": 962.1015625,
 											"height": 13,
-											"text": "«constructor»+Withdrawal(userAccountNumber: int, atmScreen: Screen, atmBankDatabase: BankDatabase, atmKeypad: Keypad, atmCashDispenser: CashDispenser)",
+											"text": "«constructor»+Withdrawal(userAccountNumber: int, atmScreen: ScreenOld, atmBankDatabase: BankDatabase, atmKeypad: Keypad, atmCashDispenser: CashDispenser)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -42431,7 +42431,7 @@
 											"top": 879,
 											"width": 645.63916015625,
 											"height": 13,
-											"text": "«constructor»+BalanceInquiry(userAccountNumber: int, atmScreen: Screen, atmBankDatabase: BankDatabase)",
+											"text": "«constructor»+BalanceInquiry(userAccountNumber: int, atmScreen: ScreenOld, atmBankDatabase: BankDatabase)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -42680,7 +42680,7 @@
 											"top": 675,
 											"width": 897.09521484375,
 											"height": 13,
-											"text": "«constructor»+Deposit(userAccountNumber: int, atmScreen: Screen, atmBankDatabase: BankDatabase, atmKeypad: Keypad, atmDepositSlot: DepositSlot)",
+											"text": "«constructor»+Deposit(userAccountNumber: int, atmScreen: ScreenOld, atmBankDatabase: BankDatabase, atmKeypad: Keypad, atmDepositSlot: DepositSlot)",
 											"horizontalAlignment": 0
 										},
 										{

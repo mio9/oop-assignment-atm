@@ -4,7 +4,7 @@
 public class CashDispenser 
 {
    // the default initial number of bills in the cash dispenser
-   private final static int INITIAL_COUNT = 500;
+   private final static int INITIAL_COUNT = 1000;
    private int count; // number of $100 bills remaining
    
    // no-argument CashDispenser constructor initializes count to default
@@ -24,7 +24,6 @@ public class CashDispenser
    public boolean isSufficientCashAvailable( int amount )
    {
       int billsRequired = amount / 100; // number of $100 bills required
-
       if ( count >= billsRequired  )
          return true; // enough bills available
       else 

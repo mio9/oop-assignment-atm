@@ -2,35 +2,27 @@
 // Abstract superclass Transaction represents an ATM transaction
 
 public abstract class Transaction {
-    private int accountNumber; // indicates account involved
-    private Screen screen; // ATM's screen
-    private BankDatabase bankDatabase; // account info database
+    enum Status{
+        SUCCESS,
+        CANCEL,
+        WITHDRAW_AMOUNT_NOT_SUPPORTED,
+        WITHDRAW_AMOUNT_MORE_THAN_BALANCE,
+        TRANSFER_INVALID_ACCOUNT,
+        TRANSFER_AMOUNT_MORE_THAN_BALANCE,
+        WITHDRAW_DISPENSER_NOT_ENOUGH_CASH
+    }
+    private ATM atm; //the atm object
 
-    // Transaction constructor invoked by subclasses using super()
-    public Transaction(int userAccountNumber, Screen atmScreen,
-                       BankDatabase atmBankDatabase) {
-        accountNumber = userAccountNumber;
-        screen = atmScreen;
-        bankDatabase = atmBankDatabase;
-    } // end Transaction constructor
+    public Transaction(ATM atm) {
+        this.atm = atm;
+    }
 
-    // return account number
-    public int getAccountNumber() {
-        return accountNumber;
-    } // end method getAccountNumber
-
-    // return reference to screen
-    public Screen getScreen() {
-        return screen;
-    } // end method getScreen
-
-    // return reference to bank database
-    public BankDatabase getBankDatabase() {
-        return bankDatabase;
-    } // end method getBankDatabase
+    public ATM getAtm() {
+        return atm;
+    }
 
     // perform the transaction (overridden by each subclass)
-    abstract public void execute();
+    abstract public Status execute();
 } // end class Transaction
 
 
