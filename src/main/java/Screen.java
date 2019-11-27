@@ -89,9 +89,6 @@ public class Screen {
                 }
             }, 6000L);
 
-            //todo
-            //eject card
-            //thank you for using
         });
         depositButton.addActionListener(e -> JOptionPane.showMessageDialog(atm.getFrame(), "Deposit function is not yet ready. Please try again later or contact our staff", "Function Not Ready", JOptionPane.INFORMATION_MESSAGE));
         transferButton.addActionListener(e -> switchTo(transferPanel));

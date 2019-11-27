@@ -110,17 +110,10 @@ public class ATM {
 //    public void run() {
 //        // display main menu with login button
 //
-//        //todo
-//        // handle login button click
-//        // login
-//        //main screen
-//        // do transaction according to selection
-//        // upon completion,
-//        // logout
-//
+
 //    } // end method authenticateUser
 
-    // display the main menu and perform transactions
+    // display the main menu and peform transactions
 //    private void performTransactions() {
 //        // local variable to store transaction currently being processed
 //        Transaction currentTransaction = null;
