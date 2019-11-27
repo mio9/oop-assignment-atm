@@ -1,7 +1,5 @@
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
 import java.util.Timer;
@@ -91,8 +89,15 @@ public class Screen {
 
         });
         depositButton.addActionListener(e -> JOptionPane.showMessageDialog(atm.getFrame(), "Deposit function is not yet ready. Please try again later or contact our staff", "Function Not Ready", JOptionPane.INFORMATION_MESSAGE));
-        transferButton.addActionListener(e -> switchTo(transferPanel));
-        withdrawButton.addActionListener(e -> switchTo(withdrawlPanel));
+        transferButton.addActionListener(e -> {
+            transferTargetAccountField.setText("");
+            transferAmountField.setText("");
+            switchTo(transferPanel);
+        });
+        withdrawButton.addActionListener(e -> {
+            switchTo(withdrawlPanel);
+            withdrawAmountField.setText("");
+        });
         balanceInquiryButton.addActionListener(e -> {
             load(inquiryPanel);
             totalBalanceLabel.setText(String.valueOf(atm.getBankDatabase().getTotalBalance(atm.getCurrentAccountNumber())));
