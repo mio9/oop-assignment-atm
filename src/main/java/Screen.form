@@ -388,7 +388,10 @@
             <maximum-size width="-1" height="100"/>
           </grid>
         </constraints>
-        <properties/>
+        <properties>
+          <enabled value="false"/>
+          <visible value="false"/>
+        </properties>
         <border type="none"/>
         <children>
           <component id="a157e" class="javax.swing.JButton" binding="switchToLoginButton">
