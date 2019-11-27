@@ -4,6 +4,7 @@
 public abstract class Transaction {
     enum Status{
         SUCCESS,
+        CANCEL,
         WITHDRAW_AMOUNT_NOT_SUPPORTED,
         WITHDRAW_AMOUNT_MORE_THAN_BALANCE,
         TRANSFER_INVALID_ACCOUNT,

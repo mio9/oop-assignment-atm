@@ -22,18 +22,24 @@ public class Withdrawal extends Transaction {
         Screen screen = getAtm().getScreen();
         Account thisAccount = bankDatabase.getAccount(getAtm().getCurrentAccountNumber());
 
-        if (amount % 100 == 0 || amount <= 0) {
+        if (amount % 100 == 0 && amount > 0) {
             // check whether the user has enough money in the account
             if (thisAccount instanceof CurrentAccount ? amount <= availableBalance + ((CurrentAccount) thisAccount).getOverdrawnLimit() : amount <= thisAccount.getAvailableBalance()) {
                 // check whether the cash dispenser has enough money
                 if (getAtm().getCashDispenser().isSufficientCashAvailable(amount)) {
-                    int confirmation = JOptionPane.showConfirmDialog(getAtm().getFrame(), "HK$" + amount + " will be withdrawn, confirm the withdrawal?", "Confirmation", JOptionPane.YES_NO_OPTION);
-                    System.out.println("confirmation = " + confirmation);
-                    // update the account involved to reflect withdrawal
-                    bankDatabase.debit(getAtm().getCurrentAccountNumber(), amount);
-                    getAtm().getCashDispenser().dispenseCash(amount); // dispense cash
+                    int confirmation = JOptionPane.showConfirmDialog(getAtm().getFrame(), "HK$" + amount + " will be withdrawn, confirm the withdrawal?", "Confirmation", JOptionPane.OK_CANCEL_OPTION);
+                    // yes, confirm
+                    if (confirmation == 0) {
+                        bankDatabase.debit(getAtm().getCurrentAccountNumber(), amount);
+                        getAtm().getCashDispenser().dispenseCash(amount); // dispense cash
 //                    cashDispensed = true; // cash was dispensed
-                    return Status.SUCCESS;
+                        return Status.SUCCESS;
+                    } else {
+                        return Status.CANCEL;
+                    }
+//                    System.out.println("confirmation = " + confirmation);
+                    // update the account involved to reflect withdrawal
+
                     // instruct user to take cash
 
                 } // end if

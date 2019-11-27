@@ -1,10 +1,11 @@
+import javax.swing.*;
+
 /**
  * Represents a Transfer transaction
  */
 public class Transfer extends Transaction {
 
     private Account destAccount;
-    private ATM atm;
     private double amount;
 
     // Constructor of Transfer Transaction
@@ -16,17 +17,24 @@ public class Transfer extends Transaction {
 
     @Override
     public Status execute() {
-        Account thisAccount = atm.getBankDatabase().getAccount(atm.getCurrentAccountNumber());
-        if (thisAccount.equals(destAccount)||destAccount==null){
+
+        Account thisAccount = getAtm().getBankDatabase().getAccount(getAtm().getCurrentAccountNumber());
+        if (destAccount==null||getAtm().getCurrentAccountNumber()==destAccount.getAccountNumber()){
             return Status.TRANSFER_INVALID_ACCOUNT;
         }
         // check if transfer amount is more than balance
         if (thisAccount instanceof CurrentAccount ? amount > thisAccount.getAvailableBalance() + ((CurrentAccount) thisAccount).getOverdrawnLimit() : amount > thisAccount.getAvailableBalance()) {
             return Status.TRANSFER_AMOUNT_MORE_THAN_BALANCE;
         } else {
-            getAtm().getBankDatabase().getAccount(getAtm().getCurrentAccountNumber()).debit(amount);
-            destAccount.creditNow(amount);
-            return Status.SUCCESS;
+            int confirmation = JOptionPane.showConfirmDialog(getAtm().getFrame(),"HK$"+amount+" will be transferred to "+destAccount.getAccountNumber()+", Confirm the transfer ?","Confirm transfer",JOptionPane.OK_CANCEL_OPTION);
+            if (confirmation==0){
+                getAtm().getBankDatabase().getAccount(getAtm().getCurrentAccountNumber()).debit(amount);
+                destAccount.creditNow(amount);
+                return Status.SUCCESS;
+            } else {
+                return Status.CANCEL;
+            }
+
         }
 
 

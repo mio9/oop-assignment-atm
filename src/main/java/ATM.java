@@ -1,10 +1,15 @@
 // ATM.java
 // Represents an automated teller machine
 
+
 import javax.swing.*;
+import java.util.Timer;
+import java.util.TimerTask;
 
 public class ATM {
-//    private boolean userAuthenticated; // whether user is authenticated
+    //    private boolean userAuthenticated; // whether user is authenticated
+
+    private static ATM atm;
     private int currentAccountNumber; // current user's account number
     private Screen screen; // ATM's screen
     private Keypad keypad; // ATM's keypad
@@ -12,6 +17,7 @@ public class ATM {
     private DepositSlot depositSlot; // ATM's deposit slot
     private BankDatabase bankDatabase; // account information database
     private JFrame frame;
+    private java.util.Timer timer;
 
     // constants corresponding to main menu options
     private static final int BALANCE_INQUIRY = 1;
@@ -29,14 +35,18 @@ public class ATM {
         cashDispenser = new CashDispenser(); // create cash dispenser
         depositSlot = new DepositSlot(); // create deposit slot
         bankDatabase = new BankDatabase(); // create acct info database
+        timer = new Timer();
+
+        // singleton object
+        atm = this;
     } // end no-argument ATM constructor
 
 
-    public void start(){
+    public void start() {
         // setup the ATM Window for screen
         frame = new JFrame("Screen");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setTitle("Test ATM Screen");
+        frame.setTitle("Holland Bank ATM 1.0");
         frame.setContentPane(screen.getMainPanel());
         frame.pack();
         frame.setVisible(true);
@@ -75,8 +85,28 @@ public class ATM {
         return frame;
     }
 
+    public void endSession() {
+        atm.setCurrentAccountNumber(0);
+        screen.loadTransactionCompleteMessage("Thank you for using Holland Bank");
+        timer.schedule(new TimerTask() {
+            @Override
+            public void run() {
+                screen.returnToLogin();
+            }
+        },9000L);
+
+    }
+
+    public Timer getTimer() {
+        return timer;
+    }
+
+    public static ATM getInstance() {
+        return atm;
+    }
+
     // start ATM
-  //  @Deprecated
+    //  @Deprecated
 //    public void run() {
 //        // display main menu with login button
 //
