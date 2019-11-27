@@ -1,0 +1,11 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="sh.mio9.hkcc.oopproj.main:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/sh_mio9_hkcc_oopproj_main_jar</output-path>
+    <root id="archive" name="sh.mio9.hkcc.oopproj.main.jar">
+      <element id="module-output" name="sh.mio9.hkcc.oopproj.main" />
+      <element id="directory" name="META-INF">
+        <element id="file-copy" path="$PROJECT_DIR$/src/main/META-INF/MANIFEST.MF" />
+      </element>
+    </root>
+  </artifact>
+</component>
